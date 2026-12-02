@@ -35,6 +35,7 @@ body {
 header {
     position: sticky;
     top: 0;
+    z-index: 100;
     width: 100%;
     background-color: white;
 }
@@ -64,6 +65,7 @@ nav ul {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: baseline;
     gap: 20px;
 }
 
@@ -71,6 +73,31 @@ nav ul li a {
     color: white;
     text-decoration: none;
     padding: 0.5rem 1rem;
+}
+
+.lang-switch {
+    display: flex;
+    align-items: baseline;
+    letter-spacing: 1px;
+    font-size: 0.9em;
+}
+
+.lang-switch span[aria-current] {
+    padding: 0.5rem 0.4rem;
+    font-weight: bold;
+}
+
+.lang-switch a {
+    padding: 0.5rem 0.4rem;
+    opacity: 0.75;
+}
+
+.lang-switch a:hover {
+    opacity: 1;
+}
+
+.lang-sep {
+    opacity: 0.5;
 }
 
 nav ul li a:hover {
@@ -207,17 +234,94 @@ footer {
 
 /* Home page */
 .home-content {
-    height: 100%;
     width: 100%;
-    padding: 5%;
+    max-width: 700px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    text-align: center;
+    padding: 40px 0;
 }
 
-.home-image {
-    width: 900px;
+.home-photo {
+    width: 100%;
+    margin: 0;
+}
+
+.home-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.home-photo-credit {
+    margin-top: 4px;
+    font-size: 10px;
+    text-align: right;
+    color: #555;
+}
+
+.home-next {
+    width: 100%;
+    margin-top: 40px;
+    text-align: left;
+}
+
+.home-next h2 {
+    margin-bottom: 0.5rem;
+}
+
+.home-next .concert {
+    border-top: 1px solid #ddd;
+}
+
+.home-button {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 0.6rem 1.6rem;
+    background-color: #050f41;
+    color: white;
+    border-radius: 5px;
+    letter-spacing: 1px;
+    transition: background-color 0.2s ease;
+}
+
+.home-button:hover {
+    background-color: #02061a;
+}
+
+.home-social {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 30px;
+}
+
+.home-social-label {
+    letter-spacing: 1px;
+    color: #555;
+}
+
+.home-social-links {
+    display: flex;
+    gap: 1.25rem;
+}
+
+.home-social a {
+    color: #050f41;
+    line-height: 0;
+    transition: color 0.2s ease;
+}
+
+.home-social a:hover {
+    color: #02061a;
+}
+
+@media (max-width: 768px) {
+    .home-content {
+        padding: 20px 0;
+    }
 }
 
 /* Media page */
@@ -337,6 +441,205 @@ footer {
         float: none;
         margin: 0 0 20px 0;
     }
+}
+
+/* Concerts page (copied from the Les Echos site, recolored) */
+.concerts-content {
+    width: 100%;
+    max-width: 700px;
+    margin-top: 30px;
+}
+
+.concerts-content section {
+    margin-bottom: 40px;
+}
+
+.concerts-content h2 {
+    margin-bottom: 1rem;
+}
+
+.concert {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid #ddd;
+}
+
+.concert-details {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: break-word;
+}
+
+.concert p {
+    margin: 0;
+}
+
+.concert-calendar {
+    position: relative;
+    flex: 0 0 90px;
+    height: 90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: white;
+    border: 1px solid #ddd;
+    line-height: 1;
+}
+
+.concert-calendar-month {
+    font-size: 22px;
+    letter-spacing: 1px;
+    color: #050f41;
+}
+
+.concert-calendar-day {
+    font-size: 40px;
+    color: #333;
+}
+
+.concert-past .concert-calendar-month,
+.concert-past .concert-calendar-day {
+    color: #aaa;
+}
+
+/* Diagonal strike-through on past dates */
+.concert-past .concert-calendar::after {
+    content: "";
+    position: absolute;
+    inset: 14px;
+    background: linear-gradient(to top right,
+        transparent calc(50% - 1px),
+        #000 calc(50% - 1px),
+        #000 calc(50% + 1px),
+        transparent calc(50% + 1px));
+}
+
+.concert-date {
+    font-weight: bold;
+    font-size: 22px;
+}
+
+.concert-venue {
+    font-size: 22px;
+}
+
+.concert-venue a,
+.concert-tickets a {
+    color: #050f41;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.concert-venue a:hover,
+.concert-tickets a:hover {
+    color: #02061a;
+}
+
+.sep {
+    display: inline-block;
+    margin: 0 0.3em 0 0.25em;
+}
+
+.concert-address {
+    color: #555;
+}
+
+.concert .concert-program {
+    margin: 0.25rem 0;
+}
+
+/* Program shared by all upcoming concerts, shown once above the list */
+.upcoming-program {
+    margin-bottom: 0.5rem;
+}
+
+/* Each further composer in a program starts on a new line */
+.program-composer {
+    display: block;
+    margin-top: 0.4rem;
+}
+
+.program-composer:first-child {
+    margin-top: 0;
+}
+
+/* Indented line for each piece in a program */
+.program-work {
+    display: block;
+    padding-left: 2em;
+}
+
+.concert-past {
+    color: #777;
+}
+
+.concert-past .concert-tickets {
+    display: none;
+}
+
+.concert-empty {
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .concerts-content {
+        margin-top: 10px;
+    }
+
+    .concert {
+        gap: 1rem;
+    }
+
+    .concert-calendar {
+        flex-basis: 64px;
+        height: 64px;
+    }
+
+    .concert-calendar-month {
+        font-size: 16px;
+    }
+
+    .concert-calendar-day {
+        font-size: 28px;
+    }
+
+    .concert-past .concert-calendar::after {
+        inset: 10px;
+    }
+
+    .concert-venue {
+        font-size: 20px;
+    }
+
+    .concert-date {
+        font-size: 20px;
+    }
+}
+
+.program-ensemble {
+    display: block;
+    font-style: italic;
+    font-weight: bold;
+}
+
+.program-ensemble a {
+    color: #050f41;
+}
+
+.about-link {
+    color: #050f41;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+}
+
+.program-ensemble a:hover,
+.about-link:hover {
+    color: #02061a;
 }
 
 /* Contact page */
